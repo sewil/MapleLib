@@ -35,6 +35,7 @@ namespace MapleLib.WzLib.WzStructure
 
         public static string GetOptionalString(this WzImageProperty source)
         {
+            if (source is WzNullProperty) return null;
             return source == null ? null : source.GetString();
         }
 
