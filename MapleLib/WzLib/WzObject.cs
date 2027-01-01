@@ -114,6 +114,20 @@ namespace MapleLib.WzLib
             return parent;
         }
 
+        public WzImage GetNearestWzImage()
+        {
+            WzObject parent = this.Parent;
+            if (this is WzImage i) return i;
+            else if (parent == null) return null;
+
+            while (parent.Parent != null)
+            {
+                parent = parent.Parent;
+                if (parent is WzImage img) return img;
+            }
+            return null;
+        }
+
         public string FullPath
         {
             get
